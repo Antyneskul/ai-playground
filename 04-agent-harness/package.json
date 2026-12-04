@@ -1,0 +1,23 @@
+{
+  "name": "agent-harness-lab",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --dir src --exclude '**/*.docker.test.ts'",
+    "sandbox:build": "docker build -t agent-harness-runner sandbox",
+    "pilot": "tsx --env-file-if-exists=.env src/pilot.ts",
+    "test:docker": "vitest run --dir src docker.test --testTimeout 120000"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.15.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
